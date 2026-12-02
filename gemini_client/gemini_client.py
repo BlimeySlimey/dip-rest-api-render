@@ -9,7 +9,7 @@ from typing import Any
 from dotenv import load_dotenv
 from fastmcp import Client
 
-from mcp_prompts.converter_prompts import explain_conversion_prompt
+from mcp_prompts.converter_prompts import password_check_prompt, regex_password_prompt
 
 load_dotenv()
 load_dotenv(Path(__file__).resolve().parents[1] / ".env.gemini", override=False)
@@ -90,11 +90,7 @@ def build_gemini_prompt(
     Gemini explains the result, but it is not asked to perform the calculation.
     """
 
-    prompt_messages = explain_conversion_prompt(
-        input_value=input_value,
-        input_unit=input_unit,
-        target_unit=target_unit,
-    )
+    prompt_messages = password_check_prompt()
 
     sections = [
         """
