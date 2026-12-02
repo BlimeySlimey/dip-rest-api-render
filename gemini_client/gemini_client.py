@@ -9,7 +9,6 @@ from typing import Any
 from dotenv import load_dotenv
 from fastmcp import Client
 
-from app.db.integration_events import WeatherDataRepository
 from mcp_prompts.converter_prompts import explain_conversion_prompt
 
 load_dotenv()
