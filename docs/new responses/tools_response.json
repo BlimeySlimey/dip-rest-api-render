@@ -1,0 +1,34 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "_meta": { "fastmcp": { "tags": ["password_security"] } },
+        "description": "HTTP endpoint: Take the password and check strength using the password policy password\n\nArgs:\n    password: A string with the user password\n\nReturns:\n    JSON dict with the password score and a instruction",
+        "inputSchema": {
+          "properties": {
+            "password": { "type": "string", "title": "Password" }
+          },
+          "required": ["password"],
+          "type": "object"
+        },
+        "name": "check_password_strength_check_password_strength_post",
+        "title": "Check Password Strength Check Password Strength Post"
+      },
+      {
+        "_meta": { "fastmcp": { "tags": ["password_security"] } },
+        "description": "HTTP endpoint: check password is in common passwords document\n\nArgs:\n    document: Common passwords\n\nReturns:\n    JSON that prints out if the user that inputs the password is similar or the same password in the list.",
+        "inputSchema": {
+          "properties": {
+            "user_password": { "type": "string", "title": "User Password" }
+          },
+          "required": ["user_password"],
+          "type": "object"
+        },
+        "name": "check_common_passwords_check_common_passwords_post",
+        "title": "Check Common Passwords Check CommonPasswords Post"
+      }
+    ]
+  }
+}
