@@ -224,9 +224,9 @@ async def explain_weather_record(record_id: str) -> dict[str, Any]:
     print(weather_record)
 
     print(f"\nCalling MCP tool: {CELSIUS_TO_FAHRENHEIT_TOOL}")
-    mcp_result, elapsed_ms = await call_mcp_tool(
-        CELSIUS_TO_FAHRENHEIT_TOOL,
-        {"celsius": celsius_value},
+    common_result, _ = await call_mcp_tool(
+        COMMON_PASSWORD_TOOL,
+        {"user_password": password},
     )
 
     print(f"MCP structured result ({elapsed_ms:.2f} ms):")

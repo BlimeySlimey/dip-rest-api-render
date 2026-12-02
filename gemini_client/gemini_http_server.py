@@ -9,7 +9,8 @@ from fastapi import FastAPI, HTTPException, Request
 from gemini_client.gemini_client import (
     GEMINI_API_KEY,
     GEMINI_MODEL,
-    KM_TO_MILES_TOOL,
+    PASSWORD_STRENGTH_TOOL,
+    COMMON_PASSWORD_TOOL,
     MCP_SERVER_URL,
     build_gemini_prompt,
     call_mcp_tool,
@@ -114,7 +115,7 @@ def root() -> dict[str, str]:
         "status": "ok",
         "health": "/health",
         "explain": "/explain",
-        "default_tool": KM_TO_MILES_TOOL,
+        "default_tool": PASSWORD_STRENGTH_TOOL, 
     }
 
 
