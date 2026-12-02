@@ -18,8 +18,13 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 MCP_SERVER_URL = os.getenv("MCP_SERVER_URL", "http://localhost:8003/mcp")
 
-KM_TO_MILES_TOOL = "kilometers_to_miles"
-CELSIUS_TO_FAHRENHEIT_TOOL = "celsius_to_fahrenheit_celsius_to_fahrenheit_post"
+PASSWORD_STRENGTH_TOOL = (
+    "check_password_strength_check_password_strength_post"
+)
+
+COMMON_PASSWORD_TOOL = (
+    "check_common_passwords_check_common_passwords_post"
+)
 
 
 def require_env(value: str | None, name: str) -> str:
@@ -76,9 +81,7 @@ async def load_weather_temperature(record_id: str) -> dict[str, Any]:
 
 def build_gemini_prompt(
     user_question: str,
-    input_value: str,
-    input_unit: str,
-    target_unit: str,
+    password: str,
     mcp_result: Any,
 ) -> str:
     """
@@ -151,15 +154,20 @@ async def run_demo() -> None:
 
     api_key = require_env(GEMINI_API_KEY, "GEMINI_API_KEY")
 
-    user_question = "Can you explain how to convert 10 km to miles?"
+    password = "Passw0rd1234!"
+
+    user_question = (
+        f"Can you analyse the password {password}?"
+    )
 
     print("User question:")
     print(user_question)
 
-    print(f"\nCalling MCP tool: {KM_TO_MILES_TOOL}")
+    print(f"\nCalling MCP tool: {PASSWORD_STRENGTH_TOOL}")
+
     mcp_result, elapsed_ms = await call_mcp_tool(
-        KM_TO_MILES_TOOL,
-        {"kilometers": 10},
+        PASSWORD_STRENGTH_TOOL,
+        {"password": password},
     )
 
     print(f"MCP structured result ({elapsed_ms:.2f} ms):")
@@ -167,9 +175,7 @@ async def run_demo() -> None:
 
     prompt = build_gemini_prompt(
         user_question=user_question,
-        input_value="10",
-        input_unit="km",
-        target_unit="miles",
+        password=password,
         mcp_result=mcp_result,
     )
 
@@ -192,7 +198,7 @@ async def run_weather_demo(record_id: str) -> None:
     print("Weather record:")
     print(result["weather_record"])
 
-    print(f"\nCalling MCP tool: {CELSIUS_TO_FAHRENHEIT_TOOL}")
+    print(f"\nCalling MCP tool: {common_password_tool}")
     print(f"MCP structured result ({result['mcp_elapsed_ms']:.2f} ms):")
     print(result["mcp_result"])
 
