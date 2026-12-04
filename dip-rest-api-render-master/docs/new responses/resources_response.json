@@ -1,0 +1,20 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "resources": [
+      {
+        "name": "Regex Password File",
+        "uri": "resource://regex_password_file",
+        "mimeType": "text/plain",
+        "_meta": { "fastmcp": { "tags": [] } }
+      },
+      {
+        "name": "Common Password File",
+        "uri": "resource://common_password_file",
+        "mimeType": "text/plain",
+        "_meta": { "fastmcp": { "tags": [] } }
+      }
+    ]
+  }
+}

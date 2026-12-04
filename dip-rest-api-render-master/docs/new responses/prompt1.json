@@ -1,0 +1,23 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "description": "Explain the password policy rules and how they contribute to password security.",
+    "messages": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "{\"role\":\"system\",\"content\":\"You are a clear, encouraging tutor helping a learner understand why their password is either strong or weak. \"}"
+        }
+      },
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "{\"role\":\"user\",\"content\":\"You are a clear, encouraging tutor. Read the regex_password_file resource and explain each rule of the password to a beginner. Use simple language. Keep it to 5 steps max.\"}"
+        }
+      }
+    ]
+  }
+}

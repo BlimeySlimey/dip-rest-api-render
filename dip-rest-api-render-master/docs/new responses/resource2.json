@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "contents": [
+      {
+        "uri": "resource://common_password_file",
+        "mimeType": "text/plain",
+        "text": "071094\nscotty01\npuppies7\nfergie12\nmy3loves\nbradley5\nanubhav\nnopasswo\n123456\npassword\n123456789\n12345678\nqwerty\n1234567\n111111\n123123\nabc123\npassword1\n1234567890\n000000\niloveyou\nadmin\nwelcome\nmonkey\ndragon\nsunshine\nprincess\nfootball\nletmein\nshadow\nmaster\nsuperman\ntrustno1\nbaseball\nwhatever\nfreedom\nqazwsx\n654321\n666666\n121212\n112233\n123321\n987654321\n1q2w3e4r\nqwerty123\npassword123\nlogin\nguest\nhello123\ncomputer\ninternet\nstarwars\nmichael\njessica\nashley\ncharlie\nthomas\njordan\nAdmin123\n888888\nubnt\naa123456\n123321\nqwer1234\n1122\nsecret\n1q2w3e4r5t\nwelcome@123\nasdfghjkl\n123123a\nTest1234\n54321\nAdmin123\nasdasd123\nchoco123\nQwerty123\nabcd1234"
+      }
+    ]
+  }
+}
