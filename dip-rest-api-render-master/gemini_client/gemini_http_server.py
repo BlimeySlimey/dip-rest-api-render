@@ -63,7 +63,7 @@ def health() -> dict[str, str]:
     }
 
 
-@app.post("/analyse")
+@app.post("/explain")
 async def analyse(request: Request) -> dict[str, Any]:
     """
     Run the Gemini + MCP flow for one password.
