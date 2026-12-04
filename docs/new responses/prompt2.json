@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "description": "Check the password if it's in the list of common passwords.",
+    "messages": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "{\"role\":\"system\",\"content\":\"Help the user verify a password using the common_passwords tool. Report the password strength score and whether the password appears in the common passwords list. Do not reveal the stored password. Report only if it matches.\"}"
+        }
+      }
+    ]
+  }
+}
