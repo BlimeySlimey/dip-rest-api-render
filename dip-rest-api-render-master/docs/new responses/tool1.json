@@ -1,9 +1,0 @@
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": {
-    "content": [{ "type": "text", "text": "{\"result\":5}" }],
-    "structuredContent": { "result": 5 },
-    "isError": false
-  }
-}
