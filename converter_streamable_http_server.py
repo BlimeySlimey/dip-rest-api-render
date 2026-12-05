@@ -46,17 +46,24 @@ system_router = APIRouter(prefix="", tags=["system"])
 _started_at = time.time()
 
 
-# @system_router.get("/health")
-# def health():
-#     return {
-#         "status": "ok",
-#         "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
-#         "python": platform.python_version(),
-#         "platform": platform.platform(),
-#         "pid": os.getpid(),
-#         "cwd": os.getcwd(),
-#         "uptime_seconds": round(time.time() - _started_at, 2),
-#     }
+
+@app.get("/", include_in_schema=False)
+def root():
+    return {
+        "service": "password-security-mcp-server",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+        "mcp": "/mcp/",
+    }
+
+
+@app.get("/health", include_in_schema=False)
+def health():
+    return {
+        "status": "ok",
+        "uptime_seconds": round(time.time() - _started_at, 2),
+    }
 
 
 app.include_router(system_router)
