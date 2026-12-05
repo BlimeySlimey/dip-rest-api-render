@@ -1,4 +1,4 @@
-# Unit Converter API + MCP (tools, resources, prompts)
+# Password Security API + MCP (tools, resources, prompts)
 # Uses FastAPI for HTTP routes and FastMCP to expose tools/resources/prompts over HTTP/SSE transports.
 from fastapi import FastAPI, APIRouter
 from fastmcp import FastMCP

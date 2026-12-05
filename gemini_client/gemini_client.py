@@ -27,7 +27,7 @@ COMMON_PASSWORD_TOOL = (
 )
 
 # Resource and prompt names as registered on the MCP server.
-POLICY_RESOURCE_NAME = "regex_password_file"
+POLICY_RESOURCE_NAME = "Regex Password File"
 PASSWORD_CHECK_PROMPT_NAME = "password_check"
 
 
