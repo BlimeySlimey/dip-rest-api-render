@@ -7,22 +7,17 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 
 from gemini_client.gemini_client import (
-    GEMINI_API_KEY,
-    GEMINI_MODEL,
-    PASSWORD_STRENGTH_TOOL,
     COMMON_PASSWORD_TOOL,
+    GEMINI_MODEL,
     MCP_SERVER_URL,
-    build_gemini_prompt,
-    call_mcp_tool,
-    explain_weather_record,
-    generate_gemini_explanation,
-    require_env,
+    PASSWORD_STRENGTH_TOOL,
+    explain_password,
 )
 
 load_dotenv()
 
 app = FastAPI(
-    title="Gemini MCP Client Without Pydantic Models",
+    title="Password Security Gemini MCP Client",
     description="HTTP wrapper for the Gemini client using manual request parsing.",
     version="1.0.0",
 )
@@ -35,87 +30,27 @@ def require_string(payload: dict[str, Any], key: str) -> str:
     return value
 
 
-def require_object(payload: dict[str, Any], key: str) -> dict[str, Any]:
-    value = payload.get(key)
-    if not isinstance(value, dict):
-        raise HTTPException(status_code=422, detail=f"Missing or invalid object field: {key}")
-    return value
-
-
-def parse_explain_request(payload: dict[str, Any]) -> dict[str, Any]:
+def parse_analyse_request(payload: Any) -> dict[str, Any]:
     """Parse the incoming HTTP request body without using a Pydantic model."""
 
     if not isinstance(payload, dict):
         raise HTTPException(status_code=400, detail="Request body must be a JSON object.")
 
-    return {
-        "question": require_string(payload, "question"),
-        "input_value": require_string(payload, "input_value"),
-        "input_unit": require_string(payload, "input_unit"),
-        "target_unit": require_string(payload, "target_unit"),
-        "tool_name": require_string(payload, "tool_name"),
-        "tool_arguments": require_object(payload, "tool_arguments"),
-    }
+    password = require_string(payload, "password")
+    if len(password) > 128:
+        raise HTTPException(status_code=422, detail="Password must be 128 characters or fewer.")
 
-
-async def run_demo(
-    *,
-    user_question: str,
-    input_value: str,
-    input_unit: str,
-    target_unit: str,
-    tool_name: str,
-    tool_arguments: dict[str, Any],
-) -> dict[str, Any]:
-    """
-    Run the Gemini + MCP integration flow for one HTTP request.
-
-    Workflow:
-    1. Send a request to the MCP server at MCP_SERVER_URL.
-    2. Receive a structured MCP tool result back into this client.
-    3. Send that result to Gemini for explanation only.
-    """
-
-    api_key = require_env(GEMINI_API_KEY or os.getenv("GEMINI_API_KEY"), "GEMINI_API_KEY")
-
-    mcp_result, elapsed_ms = await call_mcp_tool(
-        tool_name,
-        tool_arguments,
-    )
-
-    prompt = build_gemini_prompt(
-        user_question=user_question,
-        input_value=input_value,
-        input_unit=input_unit,
-        target_unit=target_unit,
-        mcp_result=mcp_result,
-    )
-
-    explanation = generate_gemini_explanation(
-        api_key=api_key,
-        prompt=prompt,
-        model=os.getenv("GEMINI_MODEL", GEMINI_MODEL),
-    )
-
-    return {
-        "question": user_question,
-        "tool_name": tool_name,
-        "tool_arguments": tool_arguments,
-        "mcp_server_url": os.getenv("MCP_SERVER_URL", MCP_SERVER_URL),
-        "mcp_elapsed_ms": round(elapsed_ms, 2),
-        "mcp_result": mcp_result,
-        "explanation": explanation,
-    }
+    return {"password": password}
 
 
 @app.get("/")
-def root() -> dict[str, str]:
+def root() -> dict[str, Any]:
     return {
-        "service": "gemini-mcp-client-no-pydantic",
+        "service": "password-security-gemini-client",
         "status": "ok",
         "health": "/health",
-        "explain": "/explain",
-        "default_tool": PASSWORD_STRENGTH_TOOL, 
+        "analyse": "/analyse",
+        "tools": [PASSWORD_STRENGTH_TOOL, COMMON_PASSWORD_TOOL],
     }
 
 
@@ -123,26 +58,30 @@ def root() -> dict[str, str]:
 def health() -> dict[str, str]:
     return {
         "status": "ok",
-        "mcp_server_url": MCP_SERVER_URL,
-        "gemini_model": GEMINI_MODEL,
+        "mcp_server_url": os.getenv("MCP_SERVER_URL", MCP_SERVER_URL),
+        "gemini_model": os.getenv("GEMINI_MODEL", GEMINI_MODEL),
     }
 
 
 @app.post("/explain")
-async def explain(request: Request) -> dict[str, Any]:
-    payload = parse_explain_request(await request.json())
-    return await run_demo(
-        user_question=payload["question"],
-        input_value=payload["input_value"],
-        input_unit=payload["input_unit"],
-        target_unit=payload["target_unit"],
-        tool_name=payload["tool_name"],
-        tool_arguments=payload["tool_arguments"],
-    )
+async def analyse(request: Request) -> dict[str, Any]:
+    """
+    Run the Gemini + MCP flow for one password.
 
+    Request body (JSON): {"password": "Passw0rd1234!"}
 
-@app.get("/weather/{record_id}/explain")
-async def explain_weather(record_id: str) -> dict[str, Any]:
-    """Run the Mongo weather -> MCP converter -> Gemini flow for one record."""
+    The password is sent in the body, not the URL, so it does not end up in
+    access logs. The response never includes the password.
+    """
 
-    return await explain_weather_record(record_id)
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Request body must be valid JSON.")
+
+    payload = parse_analyse_request(body)
+
+    try:
+        return await explain_password(payload["password"])
+    except Exception as error:
+        raise HTTPException(status_code=502, detail=f"Request failed: {error}")
