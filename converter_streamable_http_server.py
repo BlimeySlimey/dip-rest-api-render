@@ -1,4 +1,4 @@
-# Unit Converter API + MCP (tools, resources, prompts)
+# Password Security API + MCP (tools, resources, prompts)
 # Uses FastAPI for HTTP routes and FastMCP to expose tools/resources/prompts over HTTP/SSE transports.
 from fastapi import FastAPI, APIRouter
 from fastmcp import FastMCP
@@ -46,18 +46,25 @@ system_router = APIRouter(prefix="", tags=["system"])
 _started_at = time.time()
 
 
-# @system_router.get("/health")
-# def health():
-#     return {
-#         "status": "ok",
-#         "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
-#         "python": platform.python_version(),
-#         "platform": platform.platform(),
-#         "pid": os.getpid(),
-#         "cwd": os.getcwd(),
-#         "uptime_seconds": round(time.time() - _started_at, 2),
-#     }
+@system_router.get("/")
+def root():
+    return {
+        "name": "Password Security MCP Server",
+        "status": "running",
+        "version": "1.2.1"
+    }
 
+@system_router.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "pid": os.getpid(),
+        "cwd": os.getcwd(),
+        "uptime_seconds": round(time.time() - _started_at, 2),
+    }
 
 app.include_router(system_router)
 
